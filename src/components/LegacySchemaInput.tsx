@@ -1,43 +1,18 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import type { ParsedSchema } from '../types';
 import { parseInput } from '../utils/normalize';
-
-const SAMPLE_DATA = JSON.stringify(
-  [
-    {
-      CUST_NM: 'Acme Corporation',
-      acct_num: '10045',
-      CreatedDt: '2024-01-15',
-      BAL_AMT: '15420.50',
-      IS_ACTV: 'Y',
-    },
-    {
-      CUST_NM: 'Globex Industries',
-      acct_num: '10046',
-      CreatedDt: '2024-02-20',
-      BAL_AMT: '8900.00',
-      IS_ACTV: 'N',
-    },
-    {
-      CUST_NM: 'Initech LLC',
-      acct_num: '10047',
-      CreatedDt: '2024-03-10',
-      BAL_AMT: '23100.75',
-      IS_ACTV: 'Y',
-    },
-  ],
-  null,
-  2,
-);
+import { SAMPLE_LEGACY_DATA } from '../sampleData';
 
 interface LegacySchemaInputProps {
   onSchemaParsed: (schema: ParsedSchema) => void;
+  initialValue?: string;
 }
 
 export default function LegacySchemaInput({
   onSchemaParsed,
+  initialValue = '',
 }: LegacySchemaInputProps) {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState(initialValue);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -58,6 +33,14 @@ export default function LegacySchemaInput({
     [onSchemaParsed],
   );
 
+  // Fire onSchemaParsed once on mount if initialValue contains data
+  useEffect(() => {
+    if (initialValue.trim()) {
+      handleParse(initialValue);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLTextAreaElement>) => {
       const newValue = e.target.value;
@@ -68,8 +51,8 @@ export default function LegacySchemaInput({
   );
 
   const handleLoadSample = useCallback(() => {
-    setValue(SAMPLE_DATA);
-    handleParse(SAMPLE_DATA);
+    setValue(SAMPLE_LEGACY_DATA);
+    handleParse(SAMPLE_LEGACY_DATA);
   }, [handleParse]);
 
   const handleFileUpload = useCallback(
@@ -82,6 +65,8 @@ export default function LegacySchemaInput({
     },
     [handleParse],
   );
+
+  const isSampleData = value === SAMPLE_LEGACY_DATA;
 
   return (
     <div className="flex flex-col gap-3">
@@ -133,6 +118,14 @@ export default function LegacySchemaInput({
           spellCheck={false}
           aria-label="Legacy data input"
         />
+        {isSampleData && (
+          <div className="pointer-events-none absolute right-3 top-3 flex items-center gap-1.5 rounded-md bg-primary/10 px-2 py-1 text-xs font-medium text-primary backdrop-blur-sm">
+            <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M2.695 14.763l-1.262 3.155a.5.5 0 00.65.65l3.155-1.262a4 4 0 001.343-.885L17.5 5.501a2.121 2.121 0 00-3-3L3.58 13.42a4 4 0 00-.885 1.343z" />
+            </svg>
+            Replace with your own data
+          </div>
+        )}
       </div>
       {error && (
         <p className="flex items-center gap-1.5 text-sm text-primary" role="alert">

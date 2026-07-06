@@ -88,7 +88,10 @@ export default function App() {
               className="card animate-fade-in"
               aria-label="Legacy data input"
             >
-              <LegacySchemaInput onSchemaParsed={handleSchemaParsed} />
+              <LegacySchemaInput
+                onSchemaParsed={handleSchemaParsed}
+                initialValue={apiGen.rawInput}
+              />
             </section>
 
             <section

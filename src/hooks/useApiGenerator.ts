@@ -6,6 +6,7 @@ import {
   deriveResourceName,
   parseInput,
 } from '../utils/normalize';
+import { SAMPLE_LEGACY_DATA } from '../sampleData';
 
 const STORAGE_KEY = 'conduit-api-config';
 
@@ -57,7 +58,7 @@ export function useApiGenerator(): UseApiGeneratorReturn {
   const [error, setError] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
 
-  // Restore from localStorage on mount
+  // Restore from localStorage on mount, or auto-load sample data on first visit
   useEffect(() => {
     const persisted = loadFromStorage();
     if (persisted) {
@@ -72,6 +73,17 @@ export function useApiGenerator(): UseApiGeneratorReturn {
         } catch {
           // Schema parsing failed on restored data, leave it null
         }
+      }
+    } else {
+      // First visit — auto-load sample data so the value is visible instantly
+      try {
+        const schema = parseInput(SAMPLE_LEGACY_DATA);
+        setRawInputState(SAMPLE_LEGACY_DATA);
+        setSchemaState(schema);
+        setMappingsState(autoGenerateMappings(schema.fields));
+        setResourceNameState(deriveResourceName(schema.fields));
+      } catch {
+        // Sample data failed to parse — leave empty
       }
     }
     setRestored(true);

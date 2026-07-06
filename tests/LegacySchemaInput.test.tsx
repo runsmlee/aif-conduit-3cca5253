@@ -42,7 +42,7 @@ describe('LegacySchemaInput', () => {
     ]);
     fireEvent.change(textarea, { target: { value: validJson } });
     expect(onSchemaParsed).toHaveBeenCalled();
-    const result = onSchemaParsed.mock.calls[0][0];
+    const result = onSchemaParsed.mock.calls[onSchemaParsed.mock.calls.length - 1][0];
     expect(result.fields).toContain('CUST_NM');
     expect(result.fields).toContain('acct_num');
   });
@@ -54,7 +54,7 @@ describe('LegacySchemaInput', () => {
     const csv = 'CUST_NM,acct_num\nAcme,123\nGlobex,456';
     fireEvent.change(textarea, { target: { value: csv } });
     expect(onSchemaParsed).toHaveBeenCalled();
-    const result = onSchemaParsed.mock.calls[0][0];
+    const result = onSchemaParsed.mock.calls[onSchemaParsed.mock.calls.length - 1][0];
     expect(result.fields).toContain('CUST_NM');
     expect(result.fields).toContain('acct_num');
   });
@@ -65,7 +65,29 @@ describe('LegacySchemaInput', () => {
     const loadSampleButton = screen.getByRole('button', { name: /load sample/i });
     fireEvent.click(loadSampleButton);
     expect(onSchemaParsed).toHaveBeenCalled();
-    const result = onSchemaParsed.mock.calls[0][0];
+    const result = onSchemaParsed.mock.calls[onSchemaParsed.mock.calls.length - 1][0];
     expect(result.fields.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('pre-populates textarea with initialValue and fires onSchemaParsed on mount', () => {
+    const onSchemaParsed = vi.fn();
+    const sampleJson = JSON.stringify([
+      { CUST_NM: 'Acme', acct_num: '10045' },
+    ]);
+    render(<LegacySchemaInput onSchemaParsed={onSchemaParsed} initialValue={sampleJson} />);
+    const textarea = screen.getByRole('textbox') as HTMLTextAreaElement;
+    expect(textarea.value).toContain('CUST_NM');
+    expect(onSchemaParsed).toHaveBeenCalledWith(
+      expect.objectContaining({
+        fields: expect.arrayContaining(['CUST_NM', 'acct_num']),
+      }),
+    );
+  });
+
+  it('shows "Replace with your own data" prompt when sample data is loaded', () => {
+    render(<LegacySchemaInput onSchemaParsed={vi.fn()} />);
+    const loadSampleButton = screen.getByRole('button', { name: /load sample/i });
+    fireEvent.click(loadSampleButton);
+    expect(screen.getByText(/replace with your own data/i)).toBeInTheDocument();
   });
 });
