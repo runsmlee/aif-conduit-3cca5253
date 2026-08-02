@@ -6,11 +6,13 @@ import { SAMPLE_LEGACY_DATA } from '../sampleData';
 interface LegacySchemaInputProps {
   onSchemaParsed: (schema: ParsedSchema) => void;
   initialValue?: string;
+  isScanning?: boolean;
 }
 
 export default function LegacySchemaInput({
   onSchemaParsed,
   initialValue = '',
+  isScanning = false,
 }: LegacySchemaInputProps) {
   const [value, setValue] = useState(initialValue);
   const [error, setError] = useState<string | null>(null);
@@ -125,6 +127,9 @@ export default function LegacySchemaInput({
             </svg>
             Replace with your own data
           </div>
+        )}
+        {isScanning && (
+          <div className="scan-overlay animate-scan-line" aria-hidden="true" />
         )}
       </div>
       {error && (

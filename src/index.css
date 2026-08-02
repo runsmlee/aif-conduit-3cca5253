@@ -40,6 +40,49 @@
   .code-scroll::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.25);
   }
+
+  /* Demo transformation banner gradient */
+  .demo-gradient-text {
+    background: linear-gradient(
+      90deg,
+      #C7452E 0%,
+      #EF4444 25%,
+      #F59E0B 50%,
+      #10B981 75%,
+      #3B82F6 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Scan line effect for input during demo */
+  .scan-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(199, 69, 46, 0.6),
+      rgba(239, 68, 68, 0.8),
+      rgba(199, 69, 46, 0.6),
+      transparent
+    );
+    pointer-events: none;
+    z-index: 5;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+  }
+
+  /* Staggered row reveal delays */
+  .stagger-0 { animation-delay: 0ms; }
+  .stagger-1 { animation-delay: 80ms; }
+  .stagger-2 { animation-delay: 160ms; }
+  .stagger-3 { animation-delay: 240ms; }
+  .stagger-4 { animation-delay: 320ms; }
+  .stagger-5 { animation-delay: 400ms; }
 }
 
 @layer components {

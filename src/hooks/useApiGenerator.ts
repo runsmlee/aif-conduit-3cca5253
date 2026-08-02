@@ -43,6 +43,7 @@ export interface UseApiGeneratorReturn {
   resourceName: string;
   normalizedData: NormalizedRecord[];
   error: string | null;
+  autoDemo: boolean;
   setRawInput: (input: string) => void;
   setSchema: (schema: ParsedSchema) => void;
   setMappings: (mappings: FieldMapping[]) => void;
@@ -57,6 +58,7 @@ export function useApiGenerator(): UseApiGeneratorReturn {
   const [resourceName, setResourceNameState] = useState<string>('resources');
   const [error, setError] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
+  const [autoDemo, setAutoDemo] = useState(false);
 
   // Restore from localStorage on mount, or auto-load sample data on first visit
   useEffect(() => {
@@ -77,11 +79,12 @@ export function useApiGenerator(): UseApiGeneratorReturn {
     } else {
       // First visit — auto-load sample data so the value is visible instantly
       try {
-        const schema = parseInput(SAMPLE_LEGACY_DATA);
+        const parsed = parseInput(SAMPLE_LEGACY_DATA);
         setRawInputState(SAMPLE_LEGACY_DATA);
-        setSchemaState(schema);
-        setMappingsState(autoGenerateMappings(schema.fields));
-        setResourceNameState(deriveResourceName(schema.fields));
+        setSchemaState(parsed);
+        setMappingsState(autoGenerateMappings(parsed.fields));
+        setResourceNameState(deriveResourceName(parsed.fields));
+        setAutoDemo(true);
       } catch {
         // Sample data failed to parse — leave empty
       }
@@ -142,6 +145,7 @@ export function useApiGenerator(): UseApiGeneratorReturn {
     resourceName,
     normalizedData,
     error,
+    autoDemo,
     setRawInput,
     setSchema,
     setMappings,

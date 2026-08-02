@@ -17,6 +17,22 @@ describe('useApiGenerator', () => {
     expect(result.current.schema).not.toBeNull();
     expect(result.current.mappings.length).toBeGreaterThan(0);
     expect(result.current.normalizedData.length).toBeGreaterThan(0);
+    // Should flag that this was an auto-demo (first visit)
+    expect(result.current.autoDemo).toBe(true);
+  });
+
+  it('does not flag autoDemo when restoring from localStorage', () => {
+    const persistedState = {
+      rawInput: SAMPLE_LEGACY_DATA,
+      resourceName: 'customers',
+      mappings: [
+        { source: 'CUST_NM', target: 'customer_name', type: 'string' as const, defaultValue: '' },
+      ],
+    };
+    localStorage.setItem('conduit-api-config', JSON.stringify(persistedState));
+
+    const { result } = renderHook(() => useApiGenerator());
+    expect(result.current.autoDemo).toBe(false);
   });
 
   it('generates normalized dataset from legacy data + field mappings', () => {

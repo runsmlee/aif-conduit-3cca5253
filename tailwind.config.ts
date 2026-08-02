@@ -34,6 +34,11 @@ const config: Config = {
         'fade-in': 'fadeIn 0.2s ease-out',
         'slide-up': 'slideUp 0.3s ease-out',
         'pulse-subtle': 'pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'demo-reveal': 'demoReveal 0.5s ease-out forwards',
+        'demo-shimmer': 'demoShimmer 1.5s ease-in-out infinite',
+        'scan-line': 'scanLine 1.2s ease-in-out forwards',
+        'progress-fill': 'progressFill 2.5s ease-out forwards',
+        'mapping-pop': 'mappingPop 0.4s ease-out forwards',
       },
       keyframes: {
         fadeIn: {
@@ -47,6 +52,29 @@ const config: Config = {
         pulseSubtle: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.7' },
+        },
+        demoReveal: {
+          '0%': { opacity: '0', transform: 'translateY(12px) scale(0.98)' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        demoShimmer: {
+          '0%, 100%': { backgroundPosition: '-200% 0' },
+          '50%': { backgroundPosition: '200% 0' },
+        },
+        scanLine: {
+          '0%': { top: '0%', opacity: '0' },
+          '20%': { opacity: '1' },
+          '80%': { opacity: '1' },
+          '100%': { top: '100%', opacity: '0' },
+        },
+        progressFill: {
+          '0%': { width: '0%' },
+          '100%': { width: '100%' },
+        },
+        mappingPop: {
+          '0%': { opacity: '0', transform: 'translateX(-8px) scale(0.95)' },
+          '60%': { transform: 'translateX(2px) scale(1.02)' },
+          '100%': { opacity: '1', transform: 'translateX(0) scale(1)' },
         },
       },
     },

@@ -6,6 +6,7 @@ interface FieldMapperProps {
   fields: string[];
   mappings: FieldMapping[];
   onMappingsChange: (mappings: FieldMapping[]) => void;
+  animateRows?: boolean;
 }
 
 const FIELD_TYPES: FieldType[] = ['string', 'number', 'boolean', 'date'];
@@ -14,6 +15,7 @@ export default function FieldMapper({
   fields,
   mappings,
   onMappingsChange,
+  animateRows = false,
 }: FieldMapperProps) {
   const prevFieldsKey = useRef<string>('');
 
@@ -66,6 +68,8 @@ export default function FieldMapper({
               key={mapping.source}
               data-testid={`mapping-row-${mapping.source}`}
               className={`grid grid-cols-[1fr_1fr_100px_1fr] gap-2 rounded-lg border px-3 py-2 transition-all duration-200 ${
+                animateRows ? `animate-mapping-pop stagger-${Math.min(index, 5)}` : ''
+              } ${
                 isUnmapped
                   ? 'border-red-200 bg-red-50/50'
                   : 'border-gray-100 bg-white hover:border-gray-200 hover:shadow-sm'
